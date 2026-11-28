@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0000ab">
+<title>Tux Math - E.M.E.I.E.F. Adgina Pires Ramos</title>
+<style>
+
+
+label
+{
+	padding: 10%;
+}
+
+.body
+{
+    background-repeat: no-repeat;
+    position: fixed; 
+    background-image: url("imgs/menu/menu_bkg.jpg");
+    background-size:100% 100vh;
+    overflow: hidden;
+}
+
+.child
+{
+border-radius: 10px; 
+background-color:#0000ab; 
+opacity:0.5;
+height: 45px;
+width: 270px;
+font-family: cursive;
+text-shadow:3px 3px #000000; 
+}
+
+.parentDiv
+{
+	position:absolute; 
+	top: 150px; 
+	left:550px; 
+	width: 200px;
+}
+
+#bigtux
+{
+	position:absolute; 
+	top:350px; 
+	left:20px;
+	width: 200px;
+	height: 261px; 
+}
+
+#disc_div
+{
+	position:absolute; 
+	top:150px; 
+	left:100px; 
+	width: 300px; 
+	height: 170px; 
+	border-style: outset; 
+	background-color:white;  
+	opacity:0.5;
+	font-size: 7;
+	font-family: cursive;
+	text-align: center;
+	}
+
+#div1
+{
+	position:absolute;
+	top:6px;
+	left:10px;
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	gap:4px;
+}
+.brand { display:flex; align-items:center; gap:10px; }
+#logo { height:100px; width:auto; display:block; filter: drop-shadow(2px 2px 3px rgba(0,0,0,.6)); }
+#title
+{
+	position:static;
+	width:200px; 
+	height: 100px;
+}
+#credit
+{
+	font-family: cursive;
+	font-size: 14px;
+	color: #fff;
+	text-shadow: 2px 2px #000;
+	letter-spacing: .5px;
+}
+#arrow
+{
+	position:absolute; 
+	width: 50px;
+	height: 50px;
+	top: 150px;
+	left: 500px;
+}
+#cls
+{
+	position:absolute; 
+	top:0px; 
+	left:1220px; 
+}
+#options
+{
+	position:absolute; 
+	top: 180px; 
+	left:800px; 
+	width: 270px; 
+}
+#mute,#play
+{ 
+	position:relative; 
+	bottom: 95px;
+	left: 60px;
+	background-color: transparent; 
+	opacity: 0.5px; 
+	font-family: cursive; 
+	border: none;
+}
+
+body:-webkit-full-screen {
+ width: 100%;
+ height: 100%;
+ overflow: scroll;
+}
+
+#game_frame{
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	height: 100dvh;
+	border: 0;
+	z-index: 100;
+}
+
+.child{ touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+
+
+/* ---------- operations menu (categories / levels) ---------- */
+#levelmenu
+{
+	position: fixed;
+	top: 0; left: 0; right: 0; bottom: 0;
+	z-index: 60;
+	display: none;
+	flex-direction: column;
+	box-sizing: border-box;
+	padding: calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+	background: linear-gradient(rgba(0,0,40,.7), rgba(0,0,40,.9)), url("imgs/menu/menu_bkg.jpg") center / cover no-repeat;
+	font-family: cursive;
+	color: #fff;
+}
+#levelmenu.open { display: flex; }
+.lm-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.lm-title { margin: 0; font-size: clamp(20px, 4vw, 32px); font-weight: normal; text-shadow: 3px 3px #000; }
+.lm-back
+{
+	font: inherit; font-size: 18px; color: #fff; cursor: pointer;
+	background: #00aaee; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px;
+}
+.lm-list
+{
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 10px;
+	align-content: start;
+	padding-bottom: 8px;
+}
+.lm-btn
+{
+	font: inherit; font-size: 18px; color: #fff; cursor: pointer; text-align: center;
+	min-height: 54px; padding: 10px 14px;
+	background: rgba(0, 0, 171, .78); border: 0; border-radius: 10px;
+	text-shadow: 2px 2px #000;
+	touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+	display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.lm-btn:hover, .lm-btn:focus-visible, .lm-btn:active { background: #00aaee; outline: none; }
+.lm-cat { min-height: 68px; font-size: 22px; }
+.lm-modes { display: flex; gap: 8px; margin-bottom: 12px; }
+.lm-mode
+{
+	flex: 1 1 0; min-width: 0;
+	font: inherit; font-size: 14px; color: #fff; cursor: pointer; line-height: 1.2;
+	padding: 8px 6px; min-height: 44px;
+	background: rgba(0, 0, 171, .6); border: 2px solid transparent; border-radius: 10px;
+	text-shadow: 2px 2px #000;
+	touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.lm-mode small { display: block; font-size: 11px; opacity: .9; }
+.lm-mode.on { background: #1AAF5C; border-color: #fff; }
+.lm-classic { background: rgba(0, 120, 60, .85); }
+.lm-hs { font-size: 14px; color: #ffe066; white-space: nowrap; }
+@media (max-width: 900px), (hover: none) and (pointer: coarse) { .lm-list { grid-template-columns: 1fr; } }
+@media (orientation: landscape) and (max-height: 600px) { .lm-list { grid-template-columns: repeat(2, 1fr); } .lm-head { margin-bottom: 8px; } }
+
+/* ================= MOBILE / TOUCH / LANDSCAPE ================= */
+@media (max-width: 900px), (hover: none) and (pointer: coarse)
+{
+	html { height: 100%; }
+	.body
+	{
+		inset: 0;
+		width: 100%;
+		height: 100vh;
+		height: 100dvh;
+		background-size: cover;
+		background-position: center;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto auto auto minmax(0, 1fr);
+		grid-template-areas: "title" "disc" "menu" "tux";
+		justify-items: center;
+		align-items: center;
+		gap: 10px;
+		padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+		box-sizing: border-box;
+	}
+	.close, #arrow, #options > img { display: none; }
+	#parent .quit { display: none; }
+
+	#div1 { grid-area: title; position: static; align-items: center; }
+	#title { position: static; width: min(44vw, 190px); height: auto; display: block; }
+	#logo { height: min(11vh, 72px); }
+	#credit { font-size: 12px; }
+
+	#disc_div
+	{
+		grid-area: disc;
+		position: static;
+		width: min(86vw, 340px);
+		height: auto;
+		min-height: 0;
+		padding: 8px 10px;
+		box-sizing: border-box;
+		font-size: 16px;
+		line-height: 1.3;
+	}
+	#disc_div p { margin: 0; }
+
+	#parent
+	{
+		grid-area: menu;
+		position: static;
+		width: min(86vw, 340px);
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	#parent br { display: none; }
+	.child
+	{
+		width: 100%;
+		height: 54px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+	}
+	label { padding: 0; }
+
+	#div3
+	{
+		grid-area: tux;
+		align-self: stretch;
+		min-height: 0;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+	}
+	#bigtux { position: static; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+	/* sound options as a centered card */
+	#options
+	{
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: min(80vw, 300px);
+		padding: 16px;
+		box-sizing: border-box;
+		border-radius: 14px;
+		background: rgba(0, 0, 171, 0.92);
+		z-index: 50;
+	}
+	#options br { display: none; }
+	#options > div { margin-bottom: 10px; }
+	#options > div:last-child { margin-bottom: 0; }
+	#mute, #play
+	{
+		position: static;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		width: 100%;
+		padding: 14px;
+		font-size: 18px;
+		color: #fff;
+		background: #00aaee;
+		opacity: 1;
+		border-radius: 10px;
+	}
+}
+
+/* Landscape: mascot on the left, title + menu on the right */
+@media (orientation: landscape) and (max-height: 600px)
+{
+	.body
+	{
+		grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+		grid-template-rows: auto auto auto;
+		grid-template-areas: "tux title" "tux disc" "tux menu";
+		align-content: center;
+		column-gap: 16px;
+		row-gap: 8px;
+	}
+	#title { width: auto; height: min(20vh, 80px); }
+	#logo { height: min(20vh, 80px); }
+	#disc_div { font-size: 14px; padding: 4px 8px; }
+	#parent { gap: 8px; }
+	.child { height: max(40px, 12vh); }
+	#div3 { align-self: end; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+	#bigtux { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+}
+</style>	
+</head>
+<body class="body">
+	<iframe src="" id="game_frame"></iframe>
+
+	<div class="close">
+		<button id="cls">
+			<img src="imgs/menu/close2.png">
+		</button>	
+	</div>
+
+	<div id="div1">
+		<div class="brand">
+			<img id="logo" src="imgs/menu/escola.png" alt="E.M.E.I.E.F. Adgina Pires Ramos - Juru-PB">
+			<img id="title" src="imgs/menu/title.png" alt="Tux Math">
+		</div>
+		<div id="credit">Modificado por G.S.</div>
+	</div>
+
+<img id="arrow" src="imgs/menu/arrow.gif">
+	<div id="disc_div">
+		<p id="disc">	</p>
+	</div>
+
+	<div id="div3">
+		<img id="bigtux"  src="imgs/menu/bigtux0.png">
+	</div>
+
+
+<div id="parent" class="parentDiv" >
+<div class="child"  id="0" style="">
+<label>
+	<font size="5" color="white">Jogar</font>
+</label>
+</div>
+
+
+</br>
+
+<div class="child"  id="1" style="">
+<label>
+	<font size="5" color="white">Opções</font>
+</label>
+</div>
+
+</br>
+<div class="child quit"  id="2" style="">
+<label>
+<font size="5" color="white">Sair</font>
+</label>
+<a href="">
+
+</div>
+
+<div id="mp-player">
+	<audio id="audio-player" src="audio/tuxi.ogg" type="audio/ogg" controls autoplay loop style="display:none">
+	</audio>
+</div>
+
+</div>
+
+<div id="options" style="display:none;">
+<img  src="imgs/menu/chat.png" style="top: 200px; left:800px; width: 190px; opacity: 0.7;
+    filter: alpha(opacity=70);">	
+<!--	<input type="range" name="volume"  min ="0" max="1" step ="0.1" value ="" method="post"  oninput="res.value=volume.value" required >
+	<output name='res'> </output>-->
+<div>
+	<button id="mute" type="button">
+	<img src="imgs/menu/mute.png">
+Desligar som</button></div>
+</br>
+<div>
+	<button id="play" type="button">
+	<img src="imgs/menu/speaker.png">
+Ligar som</button></div>
+</div>
+
+
+<script src="js/menu.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/levelmenu.js"></script>
+</body>
+</html>

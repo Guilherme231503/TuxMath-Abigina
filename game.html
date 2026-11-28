@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+	<title>Game</title>
+	<link rel="stylesheet" type="text/css" href="css/main.css">
+	<link rel="stylesheet" type="text/css" href="css/screen.css">
+	<link rel="stylesheet" type="text/css" href="css/font.css">
+	<style>
+		 td
+        {
+            vertical-align:middle;
+            font-family:Algerian;
+            font-size:20px;
+            font-weight:normal;
+            padding:0 10px;
+            color: #e6ac00;
+        }
+		div.Lives 
+        {
+       		 max-width:200px;width:100%;padding:20px;margin-top:30PX;
+       		 float: right;
+       		
+        }
+        .Lives img 
+        {
+        	
+			width: 30px;
+			height: 30px;
+			margin: 0 auto;
+        }
+         p {
+            text-align: center;
+            font-family:Algerian;
+            font-size:100px;
+            font-weight:normal;
+            padding:200px;
+            color: #e6ac00;
+            margin:auto;
+            
+        }
+	</style>
+	<link rel="stylesheet" type="text/css" href="css/mobile.css">
+</head>
+<body>
+ <div class ="Lives">
+<table id="table" cellspacing="0" cellpadding="0" border="0">
+    <tr><td id="live">Vidas </td> 
+    </tr>
+    <tr>
+        <td id="high-score">Recorde </td>
+    </tr>
+    <tr>
+        <td id="score">Pontos </td>
+    </tr>
+
+</table>
+</div>
+
+<div id="0" class="meteor">
+	<img src="imgs/meteor.gif">
+	<label class="font-effect-fire-animation"></label>
+</div>
+
+<div id="1" class="meteor">
+    <img src="imgs/meteor.gif">
+    <label class="font-effect-fire-animation"></label>
+</div>
+
+<div id="2" class="meteor">
+    <img src="imgs/meteor.gif">
+    <label class="font-effect-fire-animation"></label>
+</div>
+
+<div id="3" class="meteor">
+    <img src="imgs/meteor.gif">
+    <label class="font-effect-fire-animation"></label>
+</div>
+
+<div id="4" class="meteor">
+    <img src="imgs/meteor.gif">
+    <label class="font-effect-fire-animation"></label>
+</div>
+
+
+<div id="controls">
+	<div id="screen">
+		<div id="bar">
+		    <div id="red"></div>
+		    <div id="yellow"></div>
+		    <div id="green"></div>
+		</div>
+	    <canvas id="counter" width="330" height="98"></canvas>
+	</div>
+
+	<!-- on-screen keypad (shown on touch / small screens) -->
+	<div id="pad">
+		<button type="button" data-k="49">1</button>
+		<button type="button" data-k="50">2</button>
+		<button type="button" data-k="51">3</button>
+		<button type="button" data-k="8" class="fn" aria-label="Apagar">&#9003;</button>
+		<button type="button" data-k="52">4</button>
+		<button type="button" data-k="53">5</button>
+		<button type="button" data-k="54">6</button>
+		<button type="button" data-k="189" class="fn" aria-label="Menos">&minus;</button>
+		<button type="button" data-k="55">7</button>
+		<button type="button" data-k="56">8</button>
+		<button type="button" data-k="57">9</button>
+		<button type="button" data-k="46" class="fn" aria-label="Limpar">C</button>
+		<button type="button" data-k="48">0</button>
+		<button type="button" data-k="13" class="fire">FOGO!</button>
+	</div>
+</div>
+
+<button type="button" id="exitBtn" aria-label="Voltar ao menu">&#10005;</button>
+
+<p class="font-effect-fire-animation" id="gameOver"></p>
+<button type="button" id="restart">&#8635; Jogar de novo</button>
+
+<script src="js/global_variables.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/html_elements.js"></script>
+<script src="js/framework.js"></script>
+<script src="js/functions.js"></script>
+<script src="js/events.js"></script>
+<script src="js/game.js"></script>
+<script src="js/lina.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/bot.js"></script>
+</body>
+</html>
